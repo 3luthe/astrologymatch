@@ -193,10 +193,10 @@ extension LinearGradient {
 struct ContentView: View {
     @State private var currentScreen = 0
     @State private var userName: String = ""
-    @State private var userBirthday: Date = Date()
+    @State private var userBirthday: Date = ZodiacUtils.adultBirthdayRange.upperBound
     @State private var userTimeOfBirth: Date = Date()
     @State private var partnerName: String = ""
-    @State private var partnerBirthday: Date = Date()
+    @State private var partnerBirthday: Date = ZodiacUtils.adultBirthdayRange.upperBound
     @State private var partnerTimeOfBirth: Date = Date()
     @State private var compatibilityData: SupabaseService.CompatibilityResponse?
     @State private var resetTrigger = UUID()
@@ -273,16 +273,15 @@ struct ContentView: View {
                     }
                 }
         )
-        .ignoresSafeArea()
     }
     
     private func resetApp() {
         currentScreen = 0
         userName = ""
-        userBirthday = Date()
+        userBirthday = ZodiacUtils.adultBirthdayRange.upperBound
         userTimeOfBirth = Date()
         partnerName = ""
-        partnerBirthday = Date()
+        partnerBirthday = ZodiacUtils.adultBirthdayRange.upperBound
         partnerTimeOfBirth = Date()
         compatibilityData = nil
         resetTrigger = UUID() // Trigger view resets
@@ -504,7 +503,7 @@ struct UserInfoView: View {
                 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: Spacing.lg) {
-                        Spacer().frame(height: Spacing.xs)
+                        Spacer().frame(height: Spacing.md)
                         
                         VStack(spacing: Spacing.sm) {
                             Text("Tell us about you")
@@ -562,7 +561,12 @@ struct UserInfoView: View {
                                                 )
                                         }
                                     } else {
-                                        DatePicker("", selection: $birthday, displayedComponents: .date)
+                                        DatePicker(
+                                            "",
+                                            selection: $birthday,
+                                            in: ZodiacUtils.adultBirthdayRange,
+                                            displayedComponents: .date
+                                        )
                                             .labelsHidden()
                                             .datePickerStyle(.compact)
                                             .accentColor(AppColors.primaryText)
@@ -739,7 +743,7 @@ struct PartnerInfoView: View {
                 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: Spacing.lg) {
-                        Spacer().frame(height: Spacing.xs)
+                        Spacer().frame(height: Spacing.md)
                         
                         VStack(spacing: Spacing.sm) {
                             Text("Tell us about them")
@@ -797,7 +801,12 @@ struct PartnerInfoView: View {
                                                                                                         )
                                                                                                 }
                                                                                             } else {
-                                                                                                DatePicker("", selection: $birthday, displayedComponents: .date)
+                                                                                                DatePicker(
+                                                                                                    "",
+                                                                                                    selection: $birthday,
+                                                                                                    in: ZodiacUtils.adultBirthdayRange,
+                                                                                                    displayedComponents: .date
+                                                                                                )
                                                                                                     .labelsHidden()
                                                                                                     .datePickerStyle(.compact)
                                                                                                     .accentColor(AppColors.primaryText)
@@ -910,7 +919,7 @@ struct PartnerInfoView: View {
                                                                     isLoading = false
                                                                     // Optional resets for a fully fresh form:
                                                                     name = ""
-                                                                    birthday = Date()
+                                                                    birthday = ZodiacUtils.adultBirthdayRange.upperBound
                                                                     timeOfBirth = Date()
                                                                 }
                                                                 .onDisappear {
