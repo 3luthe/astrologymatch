@@ -113,4 +113,19 @@ struct ZodiacUtils {
         guard let sign = ZodiacSign(rawValue: signName) else { return "⭐️" }
         return sign.symbol
     }
+
+    /// Allowed birthday range for a social app (18+ only)
+    static var adultBirthdayRange: ClosedRange<Date> {
+        let calendar = Calendar.current
+        let now = Date()
+
+        // Latest allowed birthday = today minus 18 years
+        let latest = calendar.date(byAdding: .year, value: -18, to: now) ?? now
+
+        // Earliest allowed birthday = Jan 1, 1900 (adjust if you want a different lower bound)
+        let earliestComponents = DateComponents(year: 1900, month: 1, day: 1)
+        let earliest = calendar.date(from: earliestComponents) ?? latest
+
+        return earliest...latest
+    }
 }
